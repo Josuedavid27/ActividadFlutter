@@ -7,15 +7,16 @@ class UserError extends StatelessWidget {
      Widget build(BuildContext context) {
       return Container(
         padding: const EdgeInsets.all(12),
-        height: 200,
+        height: 250,
         width: double.infinity,
         decoration: BoxDecoration(
-          color: const Color.fromARGB(255, 212, 11, 11),
-          border: Border.all(color: Colors.red),
-          borderRadius: BorderRadius.circular(8),
+          color: const Color.fromARGB(255, 11, 142, 212),
+          border: Border.all(color: const Color.fromARGB(255, 255, 254, 254)),
+          borderRadius: BorderRadius.circular(20),
         ),
         child: const Center(
-          child:Text("❌ Error cargando usuario", style: TextStyle(color: Color.fromARGB(255, 0, 0, 0))),
+          child:Text("❌ Error cargando usuario", style: 
+          TextStyle(color: Color.fromARGB(255, 255, 255, 255))),
         ),
       );
   }

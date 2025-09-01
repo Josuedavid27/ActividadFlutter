@@ -10,11 +10,12 @@ class TaskInitial extends StatelessWidget {
       height: 100,
       width: double.infinity,
       decoration: BoxDecoration(
+        color: const Color.fromARGB(255, 125, 192, 228),
         border: Border.all(color: Colors.black54),
         borderRadius: BorderRadius.circular(8),
       ),
       child: const Center(
-        child:Text("Tareas: estado inicial"),
+        child:Text("📝 Estado inicial de las tareas",),
       ),
     );
   }

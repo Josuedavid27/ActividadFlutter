@@ -10,14 +10,14 @@ class TaskError extends StatelessWidget {
       height: 100,
       width: double.infinity,
       decoration: BoxDecoration(
-        color: const Color.fromARGB(255, 15, 14, 14), // 🎨 Color de fondo
+        color: const Color.fromARGB(255, 9, 24, 161), // 🎨 Color de fondo
         border: Border.all(color: Colors.black54),
         borderRadius: BorderRadius.circular(8),
       ),
       child: const Center(
         child: Text(
           "❌ Error cargando tareas de usuario",
-          style: TextStyle(color: Colors.red),
+          style: TextStyle(color: Color.fromARGB(255, 246, 229, 228)),
         ),
       ),
     );

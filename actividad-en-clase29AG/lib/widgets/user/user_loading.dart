@@ -10,7 +10,7 @@ class UserLoading extends StatelessWidget {
       height: 120,
       width: double.infinity,
       decoration: BoxDecoration(
-        color: const Color.fromARGB(255, 120, 126, 179), // 🎨 Color de fondo
+        color: const Color.fromARGB(255, 131, 142, 249), // 🎨 Color de fondo
         border: Border.all(color: Colors.blue.shade50),
         borderRadius: BorderRadius.circular(8),
       ),

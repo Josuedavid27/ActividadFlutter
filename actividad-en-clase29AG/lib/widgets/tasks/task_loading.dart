@@ -7,19 +7,19 @@ class TaskLoading extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(12),
-      height: 120,
+      height: 140,
       width: double.infinity,
       decoration: BoxDecoration(
-        color: Colors.blue.shade50, // 🎨 Color de fondo
+        color: const Color.fromARGB(255, 145, 204, 245), // 🎨 Color de fondo
         border: Border.all(color: Colors.blue.shade50),
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(20),
       ),
       child: const Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             CircularProgressIndicator(),
-            SizedBox(height: 10),
+            SizedBox(height: 20),
             Text(
               "⏳ Cargando tus tareas...",
               style: TextStyle(color: Colors.black87),
