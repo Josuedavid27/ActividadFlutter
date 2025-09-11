@@ -1,8 +1,12 @@
-import 'package:flutter/material.dart';
 import 'package:actividad2/views/login.dart';
+import 'package:flutter/material.dart';
+
+
+
+
 
 void main() {
-  runApp(const MyApp()); 
+  runApp(  MyApp());
 }
 
 class MyApp extends StatelessWidget {
@@ -11,12 +15,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      debugShowCheckedModeBanner: false, 
-      title: 'Actividad',
-      theme: ThemeData(
-        primarySwatch: Colors.blue, 
-      ),
-      home: const Scaffold(
+      home: Scaffold(
         body: LoginView(),
       ),
     );
