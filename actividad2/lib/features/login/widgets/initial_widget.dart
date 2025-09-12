@@ -11,7 +11,7 @@ class InitialWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color.fromARGB(255, 247, 193, 44), // Fondo gris claro
+  backgroundColor: const Color(0xFF101820), // Fondo oscuro
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
@@ -23,8 +23,8 @@ class InitialWidget extends StatelessWidget {
               // Icono o logo decorativo
               CircleAvatar(
                 radius: 60,
-                backgroundColor: const Color.fromARGB(255, 248, 148, 18),
-                child: const Icon(Icons.person_pin, size: 80, color: Color.fromARGB(255, 255, 254, 252)),
+                backgroundColor: const Color(0xFF00B4D8),
+                child: const Icon(Icons.person_pin, size: 80, color: Color(0xFF101820)),
               ),
 
               const SizedBox(height: 30),
@@ -35,7 +35,8 @@ class InitialWidget extends StatelessWidget {
                   borderRadius: BorderRadius.circular(20),
                 ),
                 elevation: 8,
-                shadowColor: Colors.black26,
+                shadowColor: Colors.black54,
+                color: const Color(0xFF1A2636),
                 margin: EdgeInsets.zero,
                 child: Padding(
                   padding: const EdgeInsets.all(24),
@@ -43,15 +44,12 @@ class InitialWidget extends StatelessWidget {
                     children: [
                       Text(
                         "Crea tu cuenta",
-                        style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                              fontWeight: FontWeight.bold,
-                              color: const Color.fromARGB(255, 248, 148, 18),
-                            ),
+                        style: Theme.of(context).textTheme.headlineSmall,
                       ),
                       const SizedBox(height: 8),
                       Text(
                         "Ingresa tus datos para continuar",
-                        style: TextStyle(color: const Color.fromARGB(255, 248, 148, 18)),
+                        style: TextStyle(color: Color(0xFF00B4D8)),
                       ),
                       const SizedBox(height: 32),
 
@@ -72,60 +70,38 @@ class InitialWidget extends StatelessWidget {
                       ),
                       const SizedBox(height: 32),
 
-                      // Botón principal con degradado llamativo
+                      // Botón principal
                       SizedBox(
                         width: double.infinity,
                         height: 55,
-                        child: DecoratedBox(
-                          decoration: BoxDecoration(
-                            gradient: const LinearGradient(
-                              colors: [Color.fromARGB(255, 248, 148, 18), Color.fromARGB(255, 248, 148, 18)],
-                              begin: Alignment.topLeft,
-                              end: Alignment.bottomRight,
-                            ),
-                            borderRadius: BorderRadius.circular(15),
-                          ),
-                          child: ElevatedButton(
-                            onPressed: () {
-                              final cedulaText = cedulaController.text.trim();
-                              final nombre = nombreController.text.trim();
+                        child: ElevatedButton(
+                          onPressed: () {
+                            final cedulaText = cedulaController.text.trim();
+                            final nombre = nombreController.text.trim();
 
-                              if (cedulaText.isEmpty || nombre.isEmpty) {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(
-                                      content:
-                                          Text('Todos los campos son obligatorios')),
-                                );
-                                return;
-                              }
+                            if (cedulaText.isEmpty || nombre.isEmpty) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                    content:
+                                        Text('Todos los campos son obligatorios')),
+                              );
+                              return;
+                            }
 
-                              if (cedulaText.length < 8 || nombre.length < 3) {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(
-                                      content: Text("Por favor ingrese datos válidos")),
-                                );
-                                return;
-                              }
+                            if (cedulaText.length < 8 || nombre.length < 3) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                    content: Text("Por favor ingrese datos válidos")),
+                              );
+                              return;
+                            }
 
-                              final cedula = int.tryParse(cedulaText) ?? 0;
-                              context.read<LoginBloc>().add(
-                                  CreateUserEvent(cedula: cedula, nombre: nombre));
-                            },
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.transparent, // Para mostrar degradado
-                              shadowColor: Colors.transparent,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(15),
-                              ),
-                              textStyle: const TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                            child: const Text(
-                              "Crear Usuario",
-                              style: TextStyle(color: Color.fromARGB(255, 0, 0, 0)),
-                            ),
+                            final cedula = int.tryParse(cedulaText) ?? 0;
+                            context.read<LoginBloc>().add(
+                                CreateUserEvent(cedula: cedula, nombre: nombre));
+                          },
+                          child: const Text(
+                            "Crear Usuario",
                           ),
                         ),
                       ),
@@ -150,11 +126,12 @@ class InitialWidget extends StatelessWidget {
       maxLength: isNumber ? 10 : null,
       controller: controller,
       keyboardType: isNumber ? TextInputType.number : TextInputType.text,
+      style: const TextStyle(color: Colors.white),
       decoration: InputDecoration(
-        prefixIcon: Icon(icon, color: const Color.fromARGB(255, 0, 0, 0)),
+        prefixIcon: Icon(icon, color: Color(0xFF00B4D8)),
         labelText: label,
         filled: true,
-        fillColor: const Color.fromARGB(255, 248, 148, 18), // Diferente del card
+        fillColor: const Color(0xFF1A2636),
         counterText: "",
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(15),

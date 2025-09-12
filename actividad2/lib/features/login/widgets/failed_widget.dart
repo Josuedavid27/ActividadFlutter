@@ -14,7 +14,7 @@ class FailedWidget extends StatelessWidget {
         children: [
           Icon(
             Icons.error_outline,
-            color: Colors.red,
+            color: Color(0xFF00B4D8),
             size: 48,
           ),
           const SizedBox(height: 12),
@@ -22,7 +22,7 @@ class FailedWidget extends StatelessWidget {
             'Ha sucedido un error en el registro',
             style: TextStyle(
               fontSize: 18,
-              color: Colors.red,
+              color: Color(0xFF00B4D8),
               fontWeight: FontWeight.w600,
             ),
             textAlign: TextAlign.center,
@@ -32,11 +32,11 @@ class FailedWidget extends StatelessWidget {
             onPressed: () {
               context.read<LoginBloc>().add(LoginRetryEvent());
             },
-            icon: Icon(Icons.refresh),
+            icon: Icon(Icons.refresh, color: Colors.black),
             label: Text('Reintentar'),
             style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.red,
-              foregroundColor: Colors.white,
+              backgroundColor: Color(0xFF00B4D8),
+              foregroundColor: Colors.black,
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
               textStyle: const TextStyle(fontSize: 15),
             ),

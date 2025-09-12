@@ -13,12 +13,12 @@ class LoadingWidget extends StatelessWidget {
           width: 70,
           height: 70,
           child: CircularProgressIndicator(
-            color: Colors.blueAccent,
+            color: Color(0xFF00B4D8),
             strokeWidth: 8,
           ),
         ),
         SizedBox(height: 20),
-        Text("Cargando...", style: TextStyle(fontSize: 24),),
+        Text("Cargando...", style: TextStyle(fontSize: 24, color: Color(0xFF00B4D8)),),
       ],
     );
   }

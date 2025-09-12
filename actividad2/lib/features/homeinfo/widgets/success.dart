@@ -12,8 +12,8 @@ class SuccessWidget extends StatelessWidget {
       decoration: const BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            Color.fromARGB(255, 247, 193, 44), // Amarillo fuerte
-            Color.fromARGB(255, 248, 148, 18), // Naranja
+            Color(0xFF101820),
+            Color(0xFF1A2636),
           ],
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
@@ -30,7 +30,7 @@ class SuccessWidget extends StatelessWidget {
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(18),
             ),
-            color: Colors.white, // Card limpio sobre el fondo naranja/amarillo
+            color: const Color(0xFF1A2636),
             child: Padding(
               padding: const EdgeInsets.all(18.0),
               child: Column(
@@ -41,12 +41,10 @@ class SuccessWidget extends StatelessWidget {
                     children: [
                       CircleAvatar(
                         radius: 26,
-                        backgroundColor:
-                            const Color.fromARGB(255, 248, 148, 18)
-                                .withOpacity(0.2),
+                        backgroundColor: const Color(0xFF00B4D8).withOpacity(0.2),
                         child: const Icon(
                           Icons.person,
-                          color: Color.fromARGB(255, 248, 148, 18),
+                          color: Color(0xFF00B4D8),
                           size: 30,
                         ),
                       ),
@@ -54,7 +52,7 @@ class SuccessWidget extends StatelessWidget {
                       Text(
                         "ID: ${user.id ?? ''}",
                         style: const TextStyle(
-                          color: Color.fromARGB(255, 248, 148, 18),
+                          color: Color(0xFF00B4D8),
                           fontWeight: FontWeight.w600,
                           fontSize: 16,
                         ),
@@ -69,7 +67,7 @@ class SuccessWidget extends StatelessWidget {
                     style: const TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
-                      color: Colors.black87,
+                      color: Colors.white,
                     ),
                   ),
                   const SizedBox(height: 6),
@@ -79,7 +77,7 @@ class SuccessWidget extends StatelessWidget {
                     children: [
                       const Icon(
                         Icons.email_outlined,
-                        color: Colors.black54,
+                        color: Color(0xFF00B4D8),
                         size: 18,
                       ),
                       const SizedBox(width: 6),
@@ -87,7 +85,7 @@ class SuccessWidget extends StatelessWidget {
                         child: Text(
                           user.email ?? '',
                           style: const TextStyle(
-                            color: Colors.black87,
+                            color: Colors.white70,
                             fontSize: 15,
                           ),
                           overflow: TextOverflow.ellipsis,
